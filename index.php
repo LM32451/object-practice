@@ -51,31 +51,51 @@
 
     class Dog extends Animal{
 
-    protected $name;
+    protected $name="小莉";
     protected $type="狗";
-    protected $age;
+    protected $age=5;
     protected $color;
+    protected $result="";
+
     
     function getType(){
         return $this->type;
         }
         
-        function run(){
-            return $this->emotion() . "跑了起來";
-            }
-            
-            private function emotion(){
-                return $this->name . "顯得開心";
-                }
-                function bark($bark="嗚"){
-                    echo $bark . $bark . $bark;
-                    }
+    function getName(){
+        $this->result .= $this->name;
+        return $this;
         }
+
+
+    function run(){
+        $this->result .= "跑了起來";
+        return $this;
+                }
+            
+    function bark($bark="嗚"){
+        $this->result .=$bark . $bark . $bark;
+        return $this;
+                }
+
+    function emotion($emo="顯得開心"){
+        $this->result .= $emo ;
+        return $this;
+                }    
+    
+
+    function output(){
+        return $this->result;
+    }            
+}
                     
-                    $dog=new Dog;
-                    echo $dog->getType();
-                    $dog->bark();
-                    echo $dog->run();
+        $dog=new Dog;
+        // echo $dog->getType();
+        echo $dog->getName()
+                 ->emotion()
+                 ->bark()
+                 ->run()
+                 ->output();
                     
                     
 
